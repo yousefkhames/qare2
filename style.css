@@ -88,7 +88,7 @@ code{direction:ltr;unicode-bidi:isolate;background:#e9e1cc;border-radius:6px;pad
 .edit-secondary .btn{flex:1;min-width:96px;min-height:42px;padding:6px 10px;font-size:14px}
 
 /* prompter */
-.view-play{position:fixed;inset:0;background:var(--bg);color:var(--fg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.view-play{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--fg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 [data-theme="ink"]{--bg:#06090b;--fg:#f4f1ea;--dim:#8a9096;--accent:#f2a400}
 [data-theme="paper"]{--bg:#f7f2e6;--fg:#14181b;--dim:#7b756a;--accent:#c46a00}
 [data-theme="amber"]{--bg:#000;--fg:#ffc247;--dim:#8c6a22;--accent:#fff}

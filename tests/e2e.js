@@ -174,12 +174,7 @@ const ok = (name) => { passed++; console.log('  ok -', name); };
   // 13. restart from end card
   await page.click('#btnAgain'); await sleep(300);
   assert.equal(await page.$eval('#endCard', e => e.hidden), true);
-  await page.mouse.click(200, 300);
-  console.log('DBG pre-hExit hud:', await page.$eval('#hud', e => e.className), 'hExit rect:', JSON.stringify(await page.$eval('#hExit', e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })), 'hash:', await page.evaluate(() => location.hash));
-  console.log('DBG stack:', await page.evaluate(() => { const r = document.getElementById('hExit').getBoundingClientRect(); const cx = r.x + r.width / 2, cy = r.y + r.height / 2; const stack = document.elementsFromPoint(cx, cy).map(e => e.tagName + '#' + e.id + '.' + String(e.className).split(' ')[0]); const rr = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { y: Math.round(b.y), h: Math.round(b.height) }; }; return JSON.stringify({ scrollY: Math.round(window.scrollY), docH: document.documentElement.scrollHeight, stack, header: rr('#topbar'), footer: rr('.yk-credit'), viewPlay: rr('#view-play') }); }));
-  await page.evaluate(() => document.getElementById('hExit').click()); await sleep(500);
-  console.log('DBG post-JSclick:', await page.evaluate(() => JSON.stringify({ hash: location.hash, view: document.body.dataset.view, editHidden: document.getElementById('view-edit').hidden })));
-  await page.waitForSelector('#btnBack', { visible: true }); await page.click('#btnBack'); await page.waitForSelector('#view-home:not([hidden])'); await sleep(200);
+  await page.mouse.click(200, 300); await page.click('#hExit'); await page.waitForSelector('#btnBack', { visible: true }); await page.click('#btnBack'); await page.waitForSelector('#view-home:not([hidden])'); await sleep(200);
 
   // 14. touch drag scrolls the text
   await page.click('#cards .card:last-child [data-play]');
