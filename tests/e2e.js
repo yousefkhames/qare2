@@ -174,7 +174,11 @@ const ok = (name) => { passed++; console.log('  ok -', name); };
   // 13. restart from end card
   await page.click('#btnAgain'); await sleep(300);
   assert.equal(await page.$eval('#endCard', e => e.hidden), true);
-  await page.mouse.click(200, 300); await page.click('#hExit'); await page.waitForSelector('#btnBack', { visible: true }); await page.click('#btnBack'); await page.waitForSelector('#view-home:not([hidden])'); await sleep(200);
+  await page.mouse.click(200, 300);
+  console.log('DBG pre-hExit hud:', await page.$eval('#hud', e => e.className), 'hExit rect:', JSON.stringify(await page.$eval('#hExit', e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })), 'hash:', await page.evaluate(() => location.hash));
+  await page.click('#hExit'); await sleep(500);
+  console.log('DBG post-hExit:', await page.evaluate(() => { const b = document.getElementById('btnBack'); const r = b.getBoundingClientRect(); return JSON.stringify({ hash: location.hash, view: document.body.dataset.view, editHidden: document.getElementById('view-edit').hidden, btnBackRect: { x: r.x, y: r.y, w: r.width, h: r.height }, btnBackVisible: getComputedStyle(b).visibility, hud: document.getElementById('hud').className }); }));
+  await page.waitForSelector('#btnBack', { visible: true }); await page.click('#btnBack'); await page.waitForSelector('#view-home:not([hidden])'); await sleep(200);
 
   // 14. touch drag scrolls the text
   await page.click('#cards .card:last-child [data-play]');
