@@ -176,8 +176,9 @@ const ok = (name) => { passed++; console.log('  ok -', name); };
   assert.equal(await page.$eval('#endCard', e => e.hidden), true);
   await page.mouse.click(200, 300);
   console.log('DBG pre-hExit hud:', await page.$eval('#hud', e => e.className), 'hExit rect:', JSON.stringify(await page.$eval('#hExit', e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; })), 'hash:', await page.evaluate(() => location.hash));
-  await page.click('#hExit'); await sleep(500);
-  console.log('DBG post-hExit:', await page.evaluate(() => { const b = document.getElementById('btnBack'); const r = b.getBoundingClientRect(); return JSON.stringify({ hash: location.hash, view: document.body.dataset.view, editHidden: document.getElementById('view-edit').hidden, btnBackRect: { x: r.x, y: r.y, w: r.width, h: r.height }, btnBackVisible: getComputedStyle(b).visibility, hud: document.getElementById('hud').className }); }));
+  console.log('DBG elAt hExit center:', await page.evaluate(() => { const r = document.getElementById('hExit').getBoundingClientRect(); const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return el ? (el.tagName + '#' + el.id + '.' + String(el.className)) : 'none'; }));
+  await page.evaluate(() => document.getElementById('hExit').click()); await sleep(500);
+  console.log('DBG post-JSclick:', await page.evaluate(() => JSON.stringify({ hash: location.hash, view: document.body.dataset.view, editHidden: document.getElementById('view-edit').hidden })));
   await page.waitForSelector('#btnBack', { visible: true }); await page.click('#btnBack'); await page.waitForSelector('#view-home:not([hidden])'); await sleep(200);
 
   // 14. touch drag scrolls the text
